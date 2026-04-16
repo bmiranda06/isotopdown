@@ -1,0 +1,89 @@
+using UnityEngine;
+
+public enum FacingDirection
+{
+    N,
+    S,
+    E,
+    W,
+    NE,
+    NW,
+    SE,
+    SW
+}
+
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class PlayerAnim : MonoBehaviour
+{
+    [SerializeField] private FacingDirection currentFacing = FacingDirection.S;
+    [SerializeField] private FacingDirection desiredFacing = FacingDirection.S;
+
+    private Rigidbody2D rb;
+
+    public FacingDirection CurrentFacing => currentFacing;
+    public FacingDirection DesiredFacing => desiredFacing;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        var velocity = rb.linearVelocity;
+        if (velocity == Vector2.zero)
+        {
+            return;
+        }
+
+        var facing = GetFacingDirection(velocity);
+        desiredFacing = facing;
+        currentFacing = facing;
+    }
+
+    private static FacingDirection GetFacingDirection(Vector2 direction)
+    {
+        var angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        if (angle < 0f)
+        {
+            angle += 360f;
+        }
+
+        if (angle >= 337.5f || angle < 22.5f)
+        {
+            return FacingDirection.E;
+        }
+
+        if (angle < 67.5f)
+        {
+            return FacingDirection.NE;
+        }
+
+        if (angle < 112.5f)
+        {
+            return FacingDirection.N;
+        }
+
+        if (angle < 157.5f)
+        {
+            return FacingDirection.NW;
+        }
+
+        if (angle < 202.5f)
+        {
+            return FacingDirection.W;
+        }
+
+        if (angle < 247.5f)
+        {
+            return FacingDirection.SW;
+        }
+
+        if (angle < 292.5f)
+        {
+            return FacingDirection.S;
+        }
+
+        return FacingDirection.SE;
+    }
+}

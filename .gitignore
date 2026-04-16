@@ -1,0 +1,23 @@
+# Unity generated folders
+isometric-topdown/[Ll]ibrary/
+isometric-topdown/[Tt]emp/
+isometric-topdown/[Oo]bj/
+isometric-topdown/[Ll]ogs/
+isometric-topdown/[Uu]ser[Ss]ettings/
+isometric-topdown/[Mm]emoryCaptures/
+isometric-topdown/[Rr]ecordings/
+
+# Build outputs
+isometric-topdown/[Bb]uild/
+isometric-topdown/[Bb]uilds/
+isometric-topdown/[Ll]ocal[Bb]uilds/
+
+# IDE and OS files
+isometric-topdown/.vs/
+isometric-topdown/.idea/
+isometric-topdown/.vscode/
+isometric-topdown/*.csproj
+isometric-topdown/*.sln
+isometric-topdown/*.user
+isometric-topdown/*.tmp
+.DS_Store
