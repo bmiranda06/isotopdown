@@ -1,4 +1,4 @@
-# Unity generated folders
+# Unity generated caches and local-only folders
 isometric-topdown/[Ll]ibrary/
 isometric-topdown/[Tt]emp/
 isometric-topdown/[Oo]bj/
@@ -21,3 +21,4 @@ isometric-topdown/*.sln
 isometric-topdown/*.user
 isometric-topdown/*.tmp
 .DS_Store
+.history/
